@@ -1,0 +1,11 @@
+{
+	"name": "LS_ADF",
+	"properties": {
+		"description": "to connect our storage account with adf ",
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://healthcareproject7074.dfs.core.windows.net/"
+		}
+	}
+}
