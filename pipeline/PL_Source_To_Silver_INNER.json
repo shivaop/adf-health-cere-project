@@ -163,7 +163,7 @@
 				}
 			},
 			{
-				"name": "BronzeToSilver1",
+				"name": "BronzeToSilver",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
@@ -180,7 +180,24 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/HealthCare-repo/HealthCare-ADB-repo/bronze to silver",
+					"baseParameters": {
+						"table_name": {
+							"value": "@activity('read table details').output.firstRow.silver_table_name",
+							"type": "Expression"
+						},
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "LSAzureDatabricks",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
