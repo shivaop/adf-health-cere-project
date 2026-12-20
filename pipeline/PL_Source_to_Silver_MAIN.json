@@ -147,6 +147,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "Fail Source To Silver",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "Update Failure Status",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "Source to silver pipeline failed. See the child pipeline run for details.",
+								"errorCode": "SOURCE_TO_SILVER_FAILED"
+							}
 						}
 					]
 				}
