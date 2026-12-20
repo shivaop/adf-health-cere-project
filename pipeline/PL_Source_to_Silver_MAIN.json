@@ -48,6 +48,7 @@
 						"value": "@activity('Read_source_tables_list').output.value",
 						"type": "Expression"
 					},
+					"isSequential": false,
 					"activities": [
 						{
 							"name": "Ingest From Source To Silver",
@@ -112,7 +113,7 @@
 							}
 						},
 						{
-							"name": "Update Fail Status",
+							"name": "Update Success Status",
 							"type": "Script",
 							"dependsOn": [
 								{
