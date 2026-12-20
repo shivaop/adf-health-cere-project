@@ -180,6 +180,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "Fail Silver To Gold",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "Update Failure Status",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "Silver to gold notebook failed. See the notebook run for details.",
+								"errorCode": "SILVER_TO_GOLD_FAILED"
+							}
 						}
 					]
 				}
