@@ -4,6 +4,7 @@
 		"activities": [
 			{
 				"name": "Source To Silver Postgres",
+				"description": "source to sliver",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
