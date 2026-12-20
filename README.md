@@ -1,52 +1,45 @@
-# CareSync | Azure Data Factory
+# CareSync | From healthcare data to reporting tables
 
-Azure Data Factory orchestration for the CareSync healthcare data engineering project. This repo contains pipeline, dataset, and linked-service definitions; the transformation notebooks are in the companion [CareSync Databricks repo](https://github.com/shivaop/HealthCare-ADB-repo).
+**Personal data engineering project · Azure Data Factory · Azure Databricks · Azure SQL**
 
-## Data flow
+Hospital, patient, lab, and insurance data start in different places. CareSync brings them together and turns them into tables people can use for reporting.
 
-1. `PL_MASTER` starts PostgreSQL and ADLS CSV ingestion in parallel.
-2. 2. Source-to-Silver pipelines use Azure SQL control metadata, execute Databricks notebooks, and log results under the master run ID.
-   3. 3. `PL_Silver_To_Gold` starts after both source branches finish and builds analytics tables in Databricks.
-      4.
-      5. ## Repository map
-      6.
-      7. | Path | Purpose |
-      8. | --- | --- |
-      9. | `pipeline/` | Master orchestration and ingestion/transformation pipelines |
-      10. | `dataset/` | Dataset definitions used by pipeline activities |
-      11. | `linkedService/` | Linked-service configuration definitions |
-      12. | `publish_config.json` | ADF publish configuration |
-      13.
-      14. ## Deployment and validation
-      15.
-      16. A GitHub commit stores source definitions; it does not, by itself, publish them to the live factory. Verify deployment in ADF Monitor under **Triggered** and inspect the source and Gold activities. A published master run has succeeded through Gold; that is not a claim that every later commit was deployed. Email notifications are intentionally outside this project's current scope.
-      17.
-      18. For reuse, configure connections, permissions, and environment-specific settings in your own Azure resources. Do not commit credentials, access tokens, or real patient data. Preserve notebook paths used by ADF unless you update the references together.
-      19.
-      20. Based on DataBeli's [CareSync Azure project tutorial](https://www.youtube.com/watch?v=MFK7M9RS85I).
-      21. ta Factory
+```mermaid
+flowchart LR
+    PG["PostgreSQL"] --> ADF["Azure Data Factory"]
+    CSV["CSV files"] --> ADF
+    ADF --> L["Landing: collect each batch"]
+    L --> B["Bronze: keep raw data"]
+    B --> S["Silver: organize records"]
+    S --> G["Gold: prepare reporting tables"]
+    ADF -. "Log runs" .-> LOG["Azure SQL"]
+    classDef source fill:#eaf2ff,stroke:#527db8,color:#102548;
+    classDef stage fill:#e0f6f3,stroke:#267d74,color:#0d3834;
+    classDef gold fill:#fff0d6,stroke:#aa701b,color:#452903;
+    class PG,CSV source;
+    class ADF,L,B,S,LOG stage;
+    class G gold;
+```
 
-Azure Data Factory orchestration for the CareSync healthcare data engineering project. This repo contains pipeline, dataset, and linked-service definitions; the transformation notebooks are in the companion [CareSync Databricks repo](https://github.com/shivaop/HealthCare-ADB-repo).
+**Read the diagram left to right.** Bronze keeps the original records. Silver organizes them and applies changes. Gold prepares the tables people use to answer questions.
 
-## Data flow
+## What I built
 
-1. `PL_MASTER` starts PostgreSQL and ADLS CSV ingestion in parallel.
-2. Source-to-Silver pipelines use Azure SQL control metadata, execute Databricks notebooks, and log results under the master run ID.
-3. `PL_Silver_To_Gold` starts after both source branches finish and builds analytics tables in Databricks.
+- **One master pipeline.** It starts the PostgreSQL and CSV loads in parallel, then starts Gold after both finish.
+- **Reusable ingestion.** A control table tells the pipeline which tables to load and how to load them.
+- **Run tracking.** A shared run ID links the status and row counts for the same execution.
 
-## Repository map
+## Explore the code
 
-| Path | Purpose |
+| Where to look | What it contains |
 | --- | --- |
-| `pipeline/` | Master orchestration and ingestion/transformation pipelines |
-| `dataset/` | Dataset definitions used by pipeline activities |
-| `linkedService/` | Linked-service configuration definitions |
-| `publish_config.json` | ADF publish configuration |
+| [Pipelines](./pipeline) | The master pipeline and ingestion steps |
+| [Datasets](./dataset) | What the pipelines read and write |
+| [Linked services](./linkedService) | Connections to the services the pipeline uses |
+| [Databricks notebooks](https://github.com/shivaop/HealthCare-ADB-repo) | The transformations behind Bronze, Silver, and Gold |
 
-## Deployment and validation
+## What I verified
 
-A GitHub commit stores source definitions; it does not, by itself, publish them to the live factory. Verify deployment in ADF Monitor under **Triggered** and inspect the source and Gold activities. A published master run has succeeded through Gold; that is not a claim that every later commit was deployed. Email notifications are intentionally outside this project's current scope.
+A published ADF run completed both source loads and the Gold step. That proves the orchestration ran. A zero-row patient run did not verify a new insert or update. Email notifications are outside the current scope.
 
-For reuse, configure connections, permissions, and environment-specific settings in your own Azure resources. Do not commit credentials, access tokens, or real patient data. Preserve notebook paths used by ADF unless you update the references together.
-
-Based on DataBeli's [CareSync Azure project tutorial](https://www.youtube.com/watch?v=MFK7M9RS85I).
+Use sample data and your own Azure resources when reproducing this project. Keep credentials and real patient records out of GitHub.
