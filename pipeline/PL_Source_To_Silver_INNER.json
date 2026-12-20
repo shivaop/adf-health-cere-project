@@ -387,7 +387,7 @@
 							]
 						},
 						{
-							"value": "ADLS_CSV",
+							"value": "adls_csv",
 							"activities": [
 								{
 									"name": "Ingest CSV from source to landing",
