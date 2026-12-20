@@ -1,0 +1,105 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adf-health-care-7074"
+		},
+		"LSAzureDatabricks_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1219-213615-zj5pptwb"
+		},
+		"LSAzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://healthcare7074.vault.azure.net/"
+		},
+		"LSAzureSqlDatabase_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "healthcareserver7074.database.windows.net"
+		},
+		"LSAzureSqlDatabase_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "SQL-DB-caresync"
+		},
+		"LSAzureSqlDatabase_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "shivaop"
+		},
+		"LS_ADF_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://healthcareproject7074.dfs.core.windows.net/"
+		},
+		"LS_PostgreSql_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-shiny-thunder-biwxl9x4-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_PostgreSql_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LS_PostgreSql_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adf-health-care-7074_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LSAzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LSAzureKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"LS_ADF_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADF_properties_typeProperties_url')]"
+					},
+					"LSAzureDatabricks_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('LSAzureDatabricks_properties_typeProperties_existingClusterId')]"
+					},
+					"LSAzureSqlDatabase_properties_typeProperties_server": {
+						"value": "[parameters('LSAzureSqlDatabase_properties_typeProperties_server')]"
+					},
+					"LSAzureSqlDatabase_properties_typeProperties_database": {
+						"value": "[parameters('LSAzureSqlDatabase_properties_typeProperties_database')]"
+					},
+					"LSAzureSqlDatabase_properties_typeProperties_userName": {
+						"value": "[parameters('LSAzureSqlDatabase_properties_typeProperties_userName')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_server": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_server')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_database": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_database')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_username": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_username')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
